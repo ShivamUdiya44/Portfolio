@@ -1,0 +1,66 @@
+/* Design tokens. Every colour, size and timing used by the site lives here. */
+:root {
+  color-scheme: dark;
+
+  /* Colour */
+  --color-bg: #0B0C0E;
+  --color-surface: #131518;
+  --color-raised: #1A1D21;          /* hovered cards */
+  --color-border: #262A2F;
+  --color-text: #F5F6F7;
+  --color-text-secondary: #9BA1A9;
+  --color-silver: #C9CED6;          /* main button, icons, highlighted borders */
+  --color-blue: #4D7CFF;            /* links, active nav item, keyboard focus only */
+
+  /* Type */
+  --font-sans: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --text-display: clamp(2.75rem, 1.5rem + 5vw, 5rem);
+  --text-h1: clamp(2.25rem, 1.5rem + 3vw, 3.5rem);
+  --text-h2: clamp(1.75rem, 1.35rem + 1.6vw, 2.5rem);
+  --text-h3: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);
+  --text-body: 1.0625rem;           /* 17px */
+  --text-small: 0.875rem;
+  --leading-tight: 1.1;
+  --leading-heading: 1.2;
+  --leading-body: 1.6;
+  --tracking-display: -0.035em;
+  --tracking-h1: -0.03em;
+  --tracking-h2: -0.025em;
+  --tracking-h3: -0.015em;
+  --measure: 65ch;
+
+  /* Spacing, 8px base */
+  --space-1: 0.25rem;   /*   4px */
+  --space-2: 0.5rem;    /*   8px */
+  --space-3: 1rem;      /*  16px */
+  --space-4: 1.5rem;    /*  24px */
+  --space-5: 2rem;      /*  32px */
+  --space-6: 3rem;      /*  48px */
+  --space-7: 4rem;      /*  64px */
+  --space-8: 6rem;      /*  96px */
+  --space-section: 4.5rem;          /* 72px on mobile, 128px from 768px */
+
+  /* Layout */
+  --content-max: 75rem;             /* 1200px */
+  --gutter: clamp(1rem, 4vw, 2rem);
+  --nav-height: 4rem;
+  --target-min: 2.75rem;            /* 44px */
+
+  /* Shape and depth */
+  --radius: 4px;
+  --radius-small: 2px;
+  --border-width: 1px;
+  --focus-width: 2px;
+  --shadow-float: 0 16px 48px rgb(0 0 0 / 0.5);  /* menus and previews only */
+
+  /* Motion */
+  --duration: 200ms;
+  --ease: ease-out;
+  --hover-scale: 1.02;
+}
+
+@media (min-width: 768px) {
+  :root { --space-section: 8rem; }
+}

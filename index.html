@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shivam Udiya | Full Stack Developer</title>
+    <meta name="description" content="Shivam Udiya is a full stack developer at IIT Kharagpur building real-time web platforms with React, Node.js and MongoDB." />
+    <meta name="theme-color" content="#0B0C0E" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Shivam Udiya | Full Stack Developer" />
+    <meta property="og:description" content="Real-time web platforms built with React, Node.js and MongoDB." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <style>html{background:#0B0C0E;color:#F5F6F7}</style>
+    <script>
+      // Decide on the intro before first paint, so the homepage never flashes behind it.
+      try {
+        var c = navigator.connection || {}
+        if (location.pathname === '/' && !location.hash && !sessionStorage.getItem('intro-seen') &&
+            !matchMedia('(prefers-reduced-motion: reduce)').matches && !c.saveData && !/2g/.test(c.effectiveType || ''))
+          document.documentElement.classList.add('intro-on')
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Shivam Udiya, Full Stack Developer at IIT Kharagpur. Email: shivamudiya.dev@gmail.com. GitHub: github.com/ShivamUdiya44</noscript>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

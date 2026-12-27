@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0B0C0E">
+  <title>Styleguide, Shivam Udiya</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+    /* Preview-only layout */
+    .section > * + * { margin-block-start: var(--space-4); }
+    .swatches { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr)); margin-block-start: var(--space-5); }
+    .swatch { display: flex; flex-direction: column; }
+    .swatch__chip { height: var(--space-8); margin-block-end: var(--space-2); border: 1px solid var(--color-border); border-radius: var(--radius); }
+    .specimen { padding-block: var(--space-4); border-block-end: 1px solid var(--color-border); }
+    .sample { max-width: var(--measure); }
+    .sample--display { font-size: var(--text-display); letter-spacing: var(--tracking-display); line-height: var(--leading-tight); font-weight: 500; }
+    .sample--h1 { font-size: var(--text-h1); letter-spacing: var(--tracking-h1); line-height: var(--leading-tight); font-weight: 500; }
+    .sample--h2 { font-size: var(--text-h2); letter-spacing: var(--tracking-h2); line-height: var(--leading-heading); font-weight: 500; }
+    .sample--h3 { font-size: var(--text-h3); letter-spacing: var(--tracking-h3); line-height: var(--leading-heading); font-weight: 500; }
+    .sample--small { font-size: var(--text-small); }
+    .space { display: grid; grid-template-columns: 1fr auto; column-gap: var(--space-3); padding-block: var(--space-2); }
+    .space__bar { grid-column: 1 / -1; height: var(--space-2); max-width: 100%; background: var(--color-silver); }
+    .states { display: flex; flex-wrap: wrap; gap: var(--space-5); margin-block: var(--space-3) var(--space-6); align-items: flex-start; }
+    .state { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); }
+    .spaces { margin-block-start: var(--space-4); max-width: 30rem; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="nav" data-nav>
+    <div class="container nav__bar">
+      <a class="nav__name" href="#main">Shivam Udiya</a>
+      <button type="button" class="nav__toggle" aria-expanded="false" aria-controls="nav-menu">Menu</button>
+      <nav class="nav__menu" id="nav-menu" aria-label="Main">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="#work" aria-current="true">Work</a></li>
+          <li><a class="nav__link" href="#about">About</a></li>
+          <li><a class="nav__link" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="section container" aria-labelledby="title">
+      <h1 id="title" class="display">Design system</h1>
+      <p class="text-secondary">Colours, type, spacing and components for the portfolio. The bar above is the live navigation: scroll to see its solid state, or narrow the window for the menu.</p>
+    </section>
+
+    <section class="section container" id="about" aria-labelledby="h-colours">
+      <h2 id="h-colours">Colours</h2>
+      <ul class="swatches">
+          <li class="swatch"><span class="swatch__chip" style="background: var(--color-bg)"></span><strong>Background</strong><code>#0B0C0E</code><span class="text-secondary text-small">Page background</span></li>
+          <li class="swatch"><span class="swatch__chip" style="background: var(--color-surface)"></span><strong>Surface</strong><code>#131518</code><span class="text-secondary text-small">Cards and panels</span></li>
+          <li class="swatch"><span class="swatch__chip" style="background: var(--color-raised)"></span><strong>Raised</strong><code>#1A1D21</code><span class="text-secondary text-small">Hovered cards</span></li>
+          <li class="swatch"><span class="swatch__chip" style="background: var(--color-border)"></span><strong>Border</strong><code>#262A2F</code><span class="text-secondary text-small">Hairlines and card edges</span></li>
+          <li class="swatch"><span class="swatch__chip" style="background: var(--color-text)"></span><strong>Text</strong><code>#F5F6F7</code><span class="text-secondary text-small">Headings and body text</span></li>
+          <li class="swatch"><span class="swatch__chip" style="background: var(--color-text-secondary)"></span><strong>Secondary text</strong><code>#9BA1A9</code><span class="text-secondary text-small">Descriptions and supporting text</span></li>
+          <li class="swatch"><span class="swatch__chip" style="background: var(--color-silver)"></span><strong>Silver accent</strong><code>#C9CED6</code><span class="text-secondary text-small">Main button, icons, highlighted borders</span></li>
+          <li class="swatch"><span class="swatch__chip" style="background: var(--color-blue)"></span><strong>Electric blue</strong><code>#4D7CFF</code><span class="text-secondary text-small">Links, active nav item and keyboard focus only</span></li>
+      </ul>
+    </section>
+
+    <section class="section container" aria-labelledby="h-type">
+      <h2 id="h-type">Type scale</h2>
+        <div class="specimen"><p class="sample sample--display">Shivam Udiya</p><p class="text-secondary text-small">Display, 44 to 80px, weight 500, -0.035em</p></div>
+        <div class="specimen"><p class="sample sample--h1">Selected work</p><p class="text-secondary text-small">Heading 1, 36 to 56px, weight 500, -0.03em</p></div>
+        <div class="specimen"><p class="sample sample--h2">Selected work</p><p class="text-secondary text-small">Heading 2, 28 to 40px, weight 500, -0.025em</p></div>
+        <div class="specimen"><p class="sample sample--h3">Teachers Consultancy</p><p class="text-secondary text-small">Heading 3, 20 to 24px, weight 500, -0.015em</p></div>
+        <div class="specimen"><p class="sample sample--body">A campus marketplace with location-based discovery, real-time chat and deal management.</p><p class="text-secondary text-small">Body, 17px, weight 400, line height 1.6, 65 characters wide at most</p></div>
+        <div class="specimen"><p class="sample sample--small">Real-time group and private messaging with media sharing and read receipts.</p><p class="text-secondary text-small">Small, 14px, weight 400</p></div>
+    </section>
+
+    <section class="section container" aria-labelledby="h-space">
+      <h2 id="h-space">Spacing</h2>
+      <ul class="spaces">
+          <li class="space"><code>--space-1</code><span class="text-secondary">4px</span><span class="space__bar" style="width: var(--space-1)"></span></li>
+          <li class="space"><code>--space-2</code><span class="text-secondary">8px</span><span class="space__bar" style="width: var(--space-2)"></span></li>
+          <li class="space"><code>--space-3</code><span class="text-secondary">16px</span><span class="space__bar" style="width: var(--space-3)"></span></li>
+          <li class="space"><code>--space-4</code><span class="text-secondary">24px</span><span class="space__bar" style="width: var(--space-4)"></span></li>
+          <li class="space"><code>--space-5</code><span class="text-secondary">32px</span><span class="space__bar" style="width: var(--space-5)"></span></li>
+          <li class="space"><code>--space-6</code><span class="text-secondary">48px</span><span class="space__bar" style="width: var(--space-6)"></span></li>
+          <li class="space"><code>--space-7</code><span class="text-secondary">64px</span><span class="space__bar" style="width: var(--space-7)"></span></li>
+          <li class="space"><code>--space-8</code><span class="text-secondary">96px</span><span class="space__bar" style="width: var(--space-8)"></span></li>
+          <li class="space"><code>--space-section</code><span class="text-secondary">72px on mobile, 128px on desktop</span><span class="space__bar" style="width: var(--space-section)"></span></li>
+      </ul>
+    </section>
+
+    <section class="section container" id="buttons" aria-labelledby="h-buttons">
+      <h2 id="h-buttons">Buttons and links</h2>
+      <div class="stack">
+        <h3>Primary button</h3>
+        <div class="states">
+          <div class="state"><button type="button" class="btn btn--primary">View work</button><span class="text-secondary text-small">Default</span></div>
+          <div class="state"><button type="button" class="btn btn--primary is-hover">View work</button><span class="text-secondary text-small">Hover</span></div>
+          <div class="state"><button type="button" class="btn btn--primary is-focus">View work</button><span class="text-secondary text-small">Keyboard focus</span></div>
+          <div class="state"><button type="button" class="btn btn--primary is-active">View work</button><span class="text-secondary text-small">Pressed</span></div>
+          <div class="state"><button type="button" class="btn btn--primary" disabled>View work</button><span class="text-secondary text-small">Disabled</span></div>
+        </div>
+        <h3>Secondary button</h3>
+        <div class="states">
+          <div class="state"><button type="button" class="btn btn--secondary">View work</button><span class="text-secondary text-small">Default</span></div>
+          <div class="state"><button type="button" class="btn btn--secondary is-hover">View work</button><span class="text-secondary text-small">Hover</span></div>
+          <div class="state"><button type="button" class="btn btn--secondary is-focus">View work</button><span class="text-secondary text-small">Keyboard focus</span></div>
+          <div class="state"><button type="button" class="btn btn--secondary is-active">View work</button><span class="text-secondary text-small">Pressed</span></div>
+          <div class="state"><button type="button" class="btn btn--secondary" disabled>View work</button><span class="text-secondary text-small">Disabled</span></div>
+        </div>
+        <h3>Text link</h3>
+        <div class="states">
+          <div class="state"><a class="text-link" href="#buttons">View project</a><span class="text-secondary text-small">Default</span></div>
+          <div class="state"><a class="text-link is-hover" href="#buttons">View project</a><span class="text-secondary text-small">Hover</span></div>
+          <div class="state"><a class="text-link is-focus" href="#buttons">View project</a><span class="text-secondary text-small">Keyboard focus</span></div>
+          <div class="state"><a class="text-link is-active" href="#buttons">View project</a><span class="text-secondary text-small">Pressed</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="work" aria-labelledby="h-cards">
+      <h2 id="h-cards">Project cards</h2>
+      <p class="text-secondary">Hover a card, or tab to its links, to see the highlighted state.</p>
+      <div class="grid" style="margin-block-start: var(--space-5)">
+        <article class="card">
+          <div class="card__media">
+            <img class="card__shot" src="assets/screens/teachers-consultancy.webp" width="1600" height="1000" loading="lazy" alt="Screenshot of the Teachers Consultancy web app">
+          </div>
+          <div class="card__body">
+            <h3>Teachers Consultancy</h3>
+            <p class="card__text">A bilingual teacher recruitment platform for job discovery, applications and interviews.</p>
+            <ul class="tags card__tags" aria-label="Built with"><li class="tag">React</li><li class="tag">Node.js</li><li class="tag">MongoDB</li><li class="tag">Socket.IO</li><li class="tag">Gemini API</li></ul>
+            <div class="card__links">
+              <a class="text-link" href="https://teacherconsultancy.onrender.com">Live site<span class="visually-hidden"> for Teachers Consultancy</span></a>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card__media">
+            <img class="card__shot" src="assets/screens/campuskart.webp" width="1600" height="1000" loading="lazy" alt="Screenshot of the CampusKart marketplace">
+          </div>
+          <div class="card__body">
+            <h3>CampusKart</h3>
+            <p class="card__text">A campus marketplace with location-based discovery, real-time chat and deal management.</p>
+            <ul class="tags card__tags" aria-label="Built with"><li class="tag">React</li><li class="tag">Node.js</li><li class="tag">MongoDB</li><li class="tag">Socket.IO</li><li class="tag">Cloudinary</li></ul>
+            <div class="card__links">
+              <a class="text-link" href="https://campuskart-sigma.vercel.app">Live site<span class="visually-hidden"> for CampusKart</span></a>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card__media">
+            <img class="card__shot" src="assets/screens/chatroom.webp" width="1600" height="1000" loading="lazy" alt="Screenshot of the ChatRoom messaging app">
+          </div>
+          <div class="card__body">
+            <h3>ChatRoom</h3>
+            <p class="card__text">Real-time group and private messaging with media sharing and read receipts.</p>
+            <ul class="tags card__tags" aria-label="Built with"><li class="tag">JavaScript</li><li class="tag">Node.js</li><li class="tag">Socket.IO</li><li class="tag">MongoDB</li></ul>
+            <div class="card__links">
+              <a class="text-link" href="https://chat-app-wna9.onrender.com">Live site<span class="visually-hidden"> for ChatRoom</span></a>
+              <a class="text-link" href="https://github.com/ShivamUdiya44/chat-app">Source code<span class="visually-hidden"> for ChatRoom</span></a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section container" id="contact" aria-labelledby="h-nav">
+      <h2 id="h-nav">Navigation</h2>
+      <p class="text-secondary">Fixed, 64px tall. Transparent at the top of the page, solid with a bottom border once scrolled. Below 768px the links move into a full-screen menu that closes with Escape.</p>
+    </section>
+  </main>
+
+  <script src="js/nav.js" defer></script>
+</body>
+</html>

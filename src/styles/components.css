@@ -1,0 +1,175 @@
+/* Load after tokens.css and base.css.
+   .is-hover / .is-focus / .is-active mirror the real states for the styleguide. */
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--target-min);
+  padding: var(--space-2) var(--space-4);
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius);
+  font-size: var(--text-body);
+  font-weight: var(--weight-medium);
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--duration) var(--ease), border-color var(--duration) var(--ease);
+}
+.btn--primary { background: var(--color-silver); border-color: var(--color-silver); color: var(--color-bg); }
+.btn--primary:hover, .btn--primary:focus-visible,
+.btn--primary.is-hover, .btn--primary.is-focus { background: var(--color-text); border-color: var(--color-text); }
+.btn--primary:active, .btn--primary.is-active { background: var(--color-text-secondary); border-color: var(--color-text-secondary); }
+
+.btn--secondary { background: transparent; border-color: var(--color-border); color: var(--color-text); }
+.btn--secondary:hover, .btn--secondary:focus-visible,
+.btn--secondary.is-hover, .btn--secondary.is-focus { background: var(--color-raised); border-color: var(--color-silver); }
+.btn--secondary:active, .btn--secondary.is-active { background: var(--color-surface); border-color: var(--color-silver); }
+
+.btn.is-focus, .text-link.is-focus { outline: var(--focus-width) solid var(--color-blue); outline-offset: 3px; }
+
+.btn:disabled, .btn[aria-disabled="true"] {
+  background: var(--color-surface);
+  border-color: var(--color-border);
+  color: var(--color-text-secondary);
+  cursor: not-allowed;
+}
+
+/* Text link */
+.text-link {
+  color: var(--color-blue);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+.text-link:hover, .text-link:focus-visible,
+.text-link.is-hover, .text-link.is-focus { text-decoration-thickness: 2px; }
+.text-link.is-active, .text-link:active { text-decoration-style: dotted; }
+
+/* Nav */
+.nav {
+  position: fixed;
+  z-index: 50;
+  inset-block-start: 0;
+  inset-inline: 0;
+  background: transparent;
+  border-block-end: var(--border-width) solid transparent;
+  transition: background-color var(--duration) var(--ease), border-color var(--duration) var(--ease);
+}
+.nav.is-scrolled, .nav.is-open { background: var(--color-bg); border-block-end-color: var(--color-border); }
+.nav__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  height: var(--nav-height);
+}
+.nav__name, .nav__link, .nav__toggle {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min);
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+}
+.nav__name { color: var(--color-text); text-decoration: none; }
+.nav__list { display: flex; gap: var(--space-4); }
+.nav__link {
+  min-width: var(--target-min);
+  justify-content: center;
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  transition: color var(--duration) var(--ease);
+}
+.nav__link:hover, .nav__link:focus-visible { color: var(--color-text); }
+.nav__link[aria-current] { color: var(--color-blue); }
+
+/* Menu toggle, shown only once nav.js has run on a narrow screen */
+.nav__toggle {
+  display: none;
+  justify-content: center;
+  min-width: var(--target-min);
+  padding-inline: var(--space-3);
+  background: transparent;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius);
+  color: var(--color-text);
+  cursor: pointer;
+}
+.nav__toggle:hover { border-color: var(--color-silver); }
+
+/* Full-screen mobile menu */
+@media (max-width: 767.98px) {
+  .nav--enhanced .nav__toggle { display: inline-flex; }
+  .nav--enhanced .nav__menu {
+    display: none;
+    position: fixed;
+    inset: var(--nav-height) 0 0 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: var(--space-5) var(--gutter);
+    background: var(--color-bg);
+    box-shadow: var(--shadow-float);
+  }
+  .nav--enhanced.is-open .nav__menu { display: block; }
+  .nav--enhanced .nav__list { flex-direction: column; gap: 0; }
+  .nav--enhanced .nav__link {
+    width: 100%;
+    justify-content: flex-start;
+    padding-block: var(--space-3);
+    border-block-end: var(--border-width) solid var(--color-border);
+    font-size: var(--text-h2);
+    letter-spacing: var(--tracking-h2);
+  }
+}
+.menu-open { overflow: hidden; }
+
+/* Project card. The screenshot is inset so the card radius never clips it,
+   and the inset leaves room for the hover scale. */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius);
+  transition: background-color var(--duration) var(--ease), border-color var(--duration) var(--ease);
+}
+.card:hover, .card:focus-within, .card.is-hover { background: var(--color-raised); border-color: var(--color-silver); }
+
+.card__media { position: relative; aspect-ratio: 16 / 10; }
+.card__shot {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: var(--color-surface);
+  outline: var(--border-width) solid var(--color-border);
+  color: transparent;
+  transition: transform var(--duration) var(--ease);
+}
+/* Only renders when the image fails to load: covers the broken-image icon. */
+.card__shot::after { content: ""; position: absolute; inset: 0; background: var(--color-surface); }
+
+.card__body { display: flex; flex: 1; flex-direction: column; gap: var(--space-3); padding: var(--space-2) var(--space-2) 0; }
+.card__text { color: var(--color-text-secondary); }
+.card__tags { margin-block-start: auto; }
+.card__links { display: flex; flex-wrap: wrap; column-gap: var(--space-4); border-block-start: var(--border-width) solid var(--color-border); }
+.card__links .text-link { display: inline-flex; align-items: center; min-height: var(--target-min); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .card:hover .card__shot, .card:focus-within .card__shot, .card.is-hover .card__shot { transform: scale(var(--hover-scale)); }
+}
+
+/* Tags */
+.tags { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.tag {
+  padding: var(--space-1) var(--space-2);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-small);
+  color: var(--color-text-secondary);
+  font-size: var(--text-small);
+  line-height: 1.4;
+}

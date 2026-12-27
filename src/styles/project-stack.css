@@ -1,0 +1,190 @@
+/* Project procession. Uses tokens.css, base.css and components.css. Positions are set by ProjectStack.jsx. */
+
+.pstack {
+  --pstack-nav: 4rem; /* matches --nav-height, read by the scroll maths */
+  position: relative;
+}
+
+.pstack__stage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* The stage the planes move in */
+.pstack__view {
+  position: relative;
+  height: 60vh;
+  height: 60svh;
+  min-height: 22rem;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.pstack__view.is-dragging, .pstack__view.is-dragging .pstack__plane { cursor: grabbing; }
+.pstack__stack { position: absolute; inset: 0; }
+
+.pstack__plane {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--pstack-plane, 20rem);
+  aspect-ratio: 16 / 10;
+  cursor: pointer;
+  will-change: transform, opacity;
+}
+.pstack__face {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #07080A;
+  border: var(--border-width) solid color-mix(in srgb, var(--color-silver) 52%, transparent);
+  border-radius: var(--radius-small);
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.55);
+  transition: transform 320ms cubic-bezier(0.2, 0.7, 0.2, 1), border-color var(--duration) var(--ease);
+}
+.pstack__face img { width: 100%; height: 100%; object-fit: cover; }
+.pstack__shade {
+  position: absolute;
+  inset: 0;
+  background: #050607;
+  opacity: 0;
+  pointer-events: none;
+}
+/* The face lifts, the plane (and so the hit area) stays put. */
+@media (hover: hover) and (pointer: fine) {
+  .pstack__plane:hover .pstack__face { transform: translateY(-22px); border-color: var(--color-silver); }
+}
+
+/* Tabs */
+.pstack__tabs {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-inline: var(--gutter);
+  background: rgb(11 12 14 / 0.92);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius);
+}
+.pstack__tab {
+  min-height: var(--target-min);
+  padding: var(--space-2);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius);
+  color: var(--color-text-secondary);
+  font-size: var(--text-small);
+  font-weight: var(--weight-medium);
+  line-height: 1.25;
+  cursor: pointer;
+  transition: color var(--duration) var(--ease);
+}
+.pstack__tab:hover, .pstack__tab[aria-pressed="true"] { color: var(--color-text); }
+.pstack__tab:focus-visible { outline-offset: -3px; }
+.pstack__indicator {
+  position: absolute;
+  inset-block-end: -1px;
+  inset-inline-start: 0;
+  width: calc(100% / 3);
+  height: 2px;
+  background: var(--color-silver);
+  transition: transform 420ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Details: all three share one cell, so the panel never changes size. */
+.pstack__details {
+  display: grid;
+  margin-inline: var(--gutter);
+  padding: var(--space-4);
+  background: rgb(11 12 14 / 0.92);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius);
+}
+.pstack__detail {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  visibility: hidden;
+  transition: visibility 0s linear 160ms;
+}
+.pstack__detail.is-active { visibility: visible; transition-delay: 0s; }
+
+/* Each line slides out of its own mask. */
+.pstack__detail > * {
+  opacity: 0;
+  clip-path: inset(0 0 100% 0);
+  transform: translateY(14px);
+  transition: opacity 160ms ease-in, transform 160ms ease-in, clip-path 160ms ease-in;
+}
+.pstack__detail.is-active > * {
+  opacity: 1;
+  clip-path: inset(-6px);
+  transform: none;
+  transition: opacity 360ms ease-out 120ms, transform 420ms cubic-bezier(0.2, 0.7, 0.2, 1) 120ms, clip-path 420ms ease-out 120ms;
+}
+.pstack__detail.is-active > :nth-child(2) { transition-delay: 160ms; }
+.pstack__detail.is-active > :nth-child(3) { transition-delay: 200ms; }
+.pstack__detail.is-active > :nth-child(4) { transition-delay: 240ms; }
+
+.pstack__name {
+  font-size: clamp(1.75rem, 1.2rem + 1.7vw, 2.75rem);
+  letter-spacing: var(--tracking-h1);
+  line-height: var(--leading-tight);
+}
+.pstack__summary { color: var(--color-text-secondary); }
+.pstack__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--space-3);
+  row-gap: var(--space-2);
+  margin-block-start: auto;
+}
+.pstack__links .text-link { display: inline-flex; align-items: center; min-height: var(--target-min); }
+
+/* Tablet and desktop: a sticky stage inside a tall track */
+@media (min-width: 768px) {
+  .pstack { height: 320vh; }
+  .pstack__stage {
+    position: sticky;
+    top: var(--pstack-nav);
+    display: block;
+    height: calc(100vh - var(--pstack-nav));
+    height: calc(100svh - var(--pstack-nav));
+    min-height: 32rem;
+    overflow: hidden;
+  }
+  .pstack__view { position: absolute; inset: 0; height: auto; min-height: 0; }
+  .pstack__tabs {
+    position: absolute;
+    z-index: 2;
+    inset-block-start: var(--space-4);
+    inset-inline-start: max(var(--gutter), 4vw);
+    width: min(28rem, 46vw);
+    margin: 0;
+  }
+  .pstack__details {
+    position: absolute;
+    z-index: 2;
+    inset-block-end: var(--space-5);
+    inset-inline-end: max(var(--gutter), 3vw);
+    width: clamp(19rem, 30vw, 26rem);
+    margin: 0;
+  }
+}
+
+/* Short desktop windows */
+@media (min-width: 768px) and (max-height: 640px) {
+  .pstack__details { inset-block-end: var(--space-3); padding: var(--space-3); }
+  .pstack__detail { gap: var(--space-2); }
+  .pstack__summary { font-size: var(--text-small); }
+}
+
+/* Reduced motion: the plain card list */
+.pstack-list { display: grid; gap: var(--space-5); }
